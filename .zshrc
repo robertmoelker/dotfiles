@@ -12,7 +12,7 @@ fi
 export PATH=$HOME/bin:/usr/local/bin:$PATH:$HOME/.yarn/bin:$PATH:$HOME/.local/scripts:$HOME/.local/bin:/snap/bin
 
 # Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
+# export ZSH="$HOME/.oh-my-zsh"
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -82,7 +82,7 @@ TERM=xterm-256color
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions tmux docker-compose)
+plugins=(git zsh-autosuggestions tmux)
 
 #source $ZSH/oh-my-zsh.sh
 
@@ -122,19 +122,16 @@ export GOPATH=$HOME/go
 # Add composer to the PATH
 export PATH="$PATH:$HOME/.config/composer/vendor/bin:/$GOPATH/bin:$GOROOT/bin"
 
-source $ZSH/oh-my-zsh.sh
-
-# Inject the custom aliasses
-if [ -f ~/.zshrc_alias ]; then
-	. ~/.zshrc_alias
-fi
+# source $ZSH/oh-my-zsh.sh
+#
+# ## TOQAIJSDFKLASJDLFKASDKLFSADJLFD
 
 # Add RVM to PATH for scripting. Make sure this is the last PATH variable change.
 export PATH="$PATH:$HOME/.rvm/bin"
 
-# fnm
-export PATH="/home/rm/.local/share/fnm:$PATH"
-eval "$(fnm env --use-on-cd)"
+# fnm - 02-04 -> disabled to be able to test PROTO instead
+# export PATH="/home/rm/.local/share/fnm:$PATH"
+# eval "$(fnm env --use-on-cd)"
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f '/usr/local/bin/google-cloud-sdk/path.zsh.inc' ]; then . '/usr/local/bin/google-cloud-sdk/path.zsh.inc'; fi
@@ -146,12 +143,55 @@ if [ -f '/usr/local/bin/google-cloud-sdk/completion.zsh.inc' ]; then . '/usr/loc
 #zprof
 
 # pnpm
-export PNPM_HOME="/home/rm/.local/share/pnpm"
+export PNPM_HOME="/Users/rm/.local/share/pnpm"
 case ":$PATH:" in
   *":$PNPM_HOME:"*) ;;
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
 
+export NODE_PATH=$(pnpm root -g)
+
 # Turso
 export PATH="$PATH:/home/rm/.turso"
+
+# Register the installed DAP's via Mason
+export PATH="$PATH:/Users/rm/.local/share/nvim-lazy/mason/bin"
+
+# fnm
+FNM_PATH="/Users/rm/Library/Application Support/fnm"
+if [ -d "$FNM_PATH" ]; then
+  export PATH="/Users/rm/Library/Application Support/fnm:$PATH"
+  eval "`fnm env`"
+fi
+
+
+export PATH="/opt/homebrew/opt/dotnet@8/bin:$PATH"
+
+eval "$(starship init zsh)"
+
+# opencode
+export PATH=/Users/rm/.opencode/bin:$PATH
+
+# proto
+export PROTO_HOME="$HOME/.proto";
+export PATH="$PROTO_HOME/shims:$PROTO_HOME/bin:$PATH";
+# lean-ctx shell hook — begin
+if [ -f "/Users/rm/.config/lean-ctx/shell-hook.zsh" ]; then
+. "/Users/rm/.config/lean-ctx/shell-hook.zsh"
+fi
+# lean-ctx shell hook — end
+
+# >>> lean-ctx agent aliases >>>
+alias claude='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" claude'
+alias codex='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" codex'
+alias gemini='LEAN_CTX_AGENT=1 BASH_ENV="$HOME/.bashenv" gemini'
+# <<< lean-ctx agent aliases <<<
+export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
+
+# Inject the custom aliasses
+if [ -f ~/.zshrc_alias ]; then
+	. ~/.zshrc_alias
+fi
+
+TURBO_TUI_SCROLLBACK_LENGTH=100000

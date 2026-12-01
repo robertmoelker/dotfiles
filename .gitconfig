@@ -4,8 +4,13 @@
 
 [core]
 	autocrlf = false
-	editor = nvim
+	editor = vim
 [init]
-	defaultBranch = master
+	defaultBranch = main
 [safe]
 	directory = /home/rm/Sites/prive/symfony-docker
+[push]
+	autoSetupRemote = true
+	default = current
+[url "ssh://git@github.com/labdigital-clients/"]
+	insteadOf = https://github.com/labdigital-clients/

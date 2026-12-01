@@ -5,29 +5,35 @@ timezsh() {
 
 alias nvimconf="cd ~/.config/nvim/ && nvim init.lua" 
 alias glazeconf="nvim /mnt/c/Users/rm/.glaze-wm/config.yaml" 
-alias nov="cd ~/Sites/novti/"
 alias win="cd /mnt/c/Users/rm/Downloads"
 
 alias ll='eza -l --icons'
 alias la='eza -l -a --icons'
 
 # Helpfull for the dotfiles repository to work with
-alias config='lazygit --git-dir=/home/rm/.cfg/ --work-tree=/home/rm'
-alias config2='git --git-dir=/home/rm/.cfg/ --work-tree=/home/rm'
+alias config='lazygit --git-dir=/Users/rm --work-tree=/Users/rm'
+alias config2='git --git-dir=/Users/rm --work-tree=/Users/rm'
 
 # Let's make sure to use the RUST version which is way faster
 alias nvm="fnm"
 
 # Make it easier to open NVIM
 alias vi="NVIM_APPNAME=\"nvim-lazy\" nvim"
-alias vim="nvim"
+alias vim="vi"
+# alias vim="nvim"
 
 # Setup easier `sail` command for Laravel projects
 alias sail='[ -f sail ] && sh sail || sh vendor/bin/sail'
 
-alias t="toggl"
-alias cat="batcat"
+alias t="time-tracking"
+alias cat="bat"
 alias g="lazygit"
+
+alias gst="git status"
+alias gco="git checkout"
+alias gl="git pull"
+alias gp="git push"
+alias gd="git diff"
 
 timer() {
   if [ "$1" = "stop" ]; then
@@ -39,3 +45,13 @@ timer() {
   toggl.sh        # update the glaze-wm.
 }
 
+alias task="grc task"
+
+monitor() {
+    tmux new-window -n monitor
+    tmux send-keys "codeburn" C-m
+    tmux split-window -h "lean-ctx watch"
+    tmux select-pane -t 0
+}
+
+alias cw="claude -w"
